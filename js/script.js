@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const animationImage = document.getElementById('animation-image');
     const heroSection = document.querySelector('.hero-section');
-    const totalFrames = 21; // frame_0000.png to frame_0020.png
+    const totalFrames = 20; // frame_0000.png to frame_0020.png
     
     function updateAnimation() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
