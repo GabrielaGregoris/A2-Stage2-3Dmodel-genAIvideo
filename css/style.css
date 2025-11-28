@@ -273,6 +273,39 @@ img {
     line-height: 1.6;
 }
 
+/* Mascot Video */
+.mascot-video-container {
+    margin-top: 30px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: transparent;
+}
+
+.mascot-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    background: transparent;
+    /* Background removal effect - makes white/light backgrounds more transparent */
+    mix-blend-mode: multiply;
+    filter: contrast(1.1) brightness(1.05);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mascot-video:hover {
+    transform: scale(1.05);
+}
+
+/* Alternative: If video has green/blue screen, use this instead */
+/* .mascot-video {
+    filter: chroma(color=#00ff00) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+} */
+
 /* Products Section */
 .products-section {
     padding: 80px 40px;

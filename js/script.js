@@ -40,6 +40,31 @@ document.addEventListener('DOMContentLoaded', function() {
     updateAnimation();
 });
 
+// Mascot video hover play functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const mascotVideo = document.querySelector('.mascot-video');
+    
+    if (!mascotVideo) {
+        return;
+    }
+    
+    // Pause video initially
+    mascotVideo.pause();
+    
+    // Play on hover
+    mascotVideo.addEventListener('mouseenter', function() {
+        mascotVideo.play().catch(function(error) {
+            console.log('Video play failed:', error);
+        });
+    });
+    
+    // Pause when not hovering
+    mascotVideo.addEventListener('mouseleave', function() {
+        mascotVideo.pause();
+        mascotVideo.currentTime = 0; // Reset to beginning
+    });
+});
+
 
 
 
