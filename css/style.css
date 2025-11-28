@@ -197,8 +197,10 @@ img {
 
 /* Illustration Card (Right Column) */
 .hero-image {
-    position: relative;
+    position: sticky;
+    top: 80px;
     z-index: 1;
+    align-self: flex-start;
 }
 
 .cake-image {
@@ -469,6 +471,8 @@ img {
     }
 
     .hero-image {
+        position: relative;
+        top: auto;
         order: -1;
     }
 
