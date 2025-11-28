@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const animationImage = document.getElementById('animation-image');
     const heroSection = document.querySelector('.hero-section');
-    const totalFrames = 20; // frame_0000.png to frame_0020.png
+    const totalFrames = 40; // frame_0000.png to frame_0039
     
     function updateAnimation() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const scrollEnd = heroTop + heroHeight - windowHeight;
         const scrollProgress = Math.max(0, Math.min(1, (scrollTop - scrollStart) / (scrollEnd - scrollStart || 1)));
         
-        // Map scroll progress to frame number (0 to 20)
+        // Map scroll progress to frame number (0 to 39)
         const frameNumber = Math.floor(scrollProgress * (totalFrames - 1));
         const paddedFrame = String(frameNumber).padStart(4, '0');
         
