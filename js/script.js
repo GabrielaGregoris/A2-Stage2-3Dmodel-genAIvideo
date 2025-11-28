@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const animationImage = document.getElementById('animation-image');
     const heroSection = document.querySelector('.hero-section');
-    const totalFrames = 50; // frame_0000.png to frame_0049
+    const totalFrames = 101; // ezgif-frame-001.png to ezgif-frame-101.png
     const animationSpeed = 1.5; // increase value to slow down playback
 
     if (!animationImage || !heroSection) {
@@ -21,12 +21,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const rawProgress = Math.max(0, Math.min(1, (scrollTop - scrollStart) / (scrollEnd - scrollStart || 1)));
         const scrollProgress = Math.pow(rawProgress, animationSpeed);
         
-        // Map scroll progress to frame number (0 to 49)
-        const frameNumber = Math.floor(scrollProgress * (totalFrames - 1));
-        const paddedFrame = String(frameNumber).padStart(4, '0');
+        // Map scroll progress to frame number (1 to 101)
+        const frameNumber = Math.floor(scrollProgress * (totalFrames - 1)) + 1;
+        const paddedFrame = String(frameNumber).padStart(3, '0');
         
         // Update image source
-        animationImage.src = `assets/cake_sequence_png/frame_${paddedFrame}.png`;
+        animationImage.src = `assets/cake_sequence_png/ezgif-frame-${paddedFrame}.png`;
     }
     
     // Update on scroll
