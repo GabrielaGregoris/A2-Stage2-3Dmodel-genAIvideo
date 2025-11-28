@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const animationImage = document.getElementById('animation-image');
     const heroSection = document.querySelector('.hero-section');
     const totalFrames = 101; // ezgif-frame-001.png to ezgif-frame-101.png
-    const animationSpeed = 1.5; // increase value to slow down playback
 
     if (!animationImage || !heroSection) {
         return;
@@ -18,8 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Calculate scroll progress through hero section (0 to 1)
         const scrollStart = heroTop;
         const scrollEnd = heroTop + heroHeight - windowHeight;
-        const rawProgress = Math.max(0, Math.min(1, (scrollTop - scrollStart) / (scrollEnd - scrollStart || 1)));
-        const scrollProgress = Math.pow(rawProgress, animationSpeed);
+        const scrollProgress = Math.max(0, Math.min(1, (scrollTop - scrollStart) / (scrollEnd - scrollStart || 1)));
         
         // Map scroll progress to frame number (1 to 101)
         const frameNumber = Math.floor(scrollProgress * (totalFrames - 1)) + 1;
