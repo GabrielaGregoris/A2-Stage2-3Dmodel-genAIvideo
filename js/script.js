@@ -14,13 +14,19 @@ document.addEventListener('DOMContentLoaded', function() {
         const heroHeight = heroSection.offsetHeight;
         const windowHeight = window.innerHeight;
         
-        // Calculate scroll progress through hero section (0 to 1)
+        // Calculate scroll progress through hero section and extend into next section
         const scrollStart = heroTop;
         const scrollEnd = heroTop + heroHeight - windowHeight;
-        const scrollProgress = Math.max(0, Math.min(1, (scrollTop - scrollStart) / (scrollEnd - scrollStart || 1)));
+        const extendedEnd = scrollEnd + (heroHeight * 0.5); // Extend animation 50% into next section
+        const rawProgress = (scrollTop - scrollStart) / (extendedEnd - scrollStart || 1);
+        const clampedProgress = Math.max(0, Math.min(1, rawProgress));
         
-        // Map scroll progress to frame number (1 to 101)
-        const frameNumber = Math.floor(scrollProgress * (totalFrames - 1)) + 1;
+        // Accelerate the animation progress to make it spin more
+        const scrollProgress = Math.pow(clampedProgress, 0.6);
+        
+        // Map scroll progress to frame number (1 to 101) - ensure all frames 001-101 are used
+        // When scrollProgress reaches 1, we want frame 101
+        const frameNumber = clampedProgress >= 1 ? totalFrames : Math.max(1, Math.floor(scrollProgress * (totalFrames - 1)) + 1);
         const paddedFrame = String(frameNumber).padStart(3, '0');
         
         // Update image source

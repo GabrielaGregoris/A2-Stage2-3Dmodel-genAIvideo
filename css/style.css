@@ -389,68 +389,51 @@ img {
 .footer-section {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-}
-
-.footer-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-.contact-info {
-    display: flex;
-    flex-direction: column;
     gap: 15px;
 }
 
-.contact-item {
+.footer-section h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.footer-section p {
     color: #666;
     font-size: 15px;
     line-height: 1.6;
 }
 
-.contact-item strong {
+.footer-section p strong {
     color: #333;
     display: block;
     margin-bottom: 5px;
 }
 
-.contact-item a {
-    color: #B0E0E6;
-    transition: color 0.3s;
-}
-
-.contact-item a:hover {
-    color: #9dd0d8;
-}
-
-.footer-links {
+.footer-section ul {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.footer-links a {
+.footer-section ul a {
     color: #666;
     font-size: 15px;
     transition: color 0.3s;
 }
 
-.footer-links a:hover {
+.footer-section ul a:hover {
     color: #B0E0E6;
 }
 
-.hours-info {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.footer-section p a {
+    color: #B0E0E6;
+    transition: color 0.3s;
 }
 
-.hours-info p {
-    color: #666;
-    font-size: 15px;
+.footer-section p a:hover {
+    color: #9dd0d8;
 }
 
 .footer-bottom {
@@ -459,7 +442,7 @@ img {
     text-align: center;
 }
 
-.copyright {
+.footer-bottom p {
     color: #999;
     font-size: 14px;
 }
